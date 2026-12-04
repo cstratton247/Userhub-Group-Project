@@ -1,0 +1,14 @@
+first_project:
+  user: john
+  title: My First Ruby Project
+  content: Notes about my first Rails app.
+
+oop:
+  user: john
+  title: Learning OOP Concepts
+  content: Classes, objects and inheritance.
+
+sara_post:
+  user: sara
+  title: Database Design Notes
+  content: has_many and belongs_to.

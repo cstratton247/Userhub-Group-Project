@@ -1,0 +1,21 @@
+# Every fixture user has the password "password123".
+admin:
+  name: Eric Admin
+  username: admin
+  email: admin@example.com
+  role: admin
+  password_digest: <%= BCrypt::Password.create("password123") %>
+
+john:
+  name: John Smith
+  username: john_smith
+  email: john@email.com
+  role: user
+  password_digest: <%= BCrypt::Password.create("password123") %>
+
+sara:
+  name: Sara Ali
+  username: sara_ali
+  email: sara@email.com
+  role: user
+  password_digest: <%= BCrypt::Password.create("password123") %>
