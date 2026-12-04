@@ -1,0 +1,39 @@
+<% provide(:title, "User Profile") %>
+
+<div class="profile-card">
+
+  <h2><%= @user.username %>'s Profile</h2>
+
+  <% if @user.profile_picture.attached? %>
+    <%= image_tag @user.profile_picture,
+                  class: "profile-picture",
+                  alt: "Profile picture" %>
+  <% else %>
+    <p>No profile picture uploaded.</p>
+  <% end %>
+
+  <p><strong>User ID:</strong> <%= @user.id %></p>
+  <p><strong>Name:</strong> <%= @user.name %></p>
+  <p><strong>Username:</strong> <%= @user.username %></p>
+  <p><strong>Email:</strong> <%= @user.email %></p>
+  <p><strong>Phone:</strong> <%= @user.phone %></p>
+  <p><strong>Title:</strong> <%= @user.title %></p>
+  <p><strong>Role:</strong> <%= @user.role.capitalize %></p>
+  <p><strong>Total Posts:</strong> <%= @user.posts.count %></p>
+  <p><strong>Member Since:</strong> <%= @user.created_at.to_date %></p>
+
+  <%= link_to "Edit Profile", edit_user_path(@user) %>
+
+  <%= button_to "Delete Account",
+                user_path(@user),
+                method: :delete,
+                form: {
+                  onsubmit: "return confirm('Are you sure you want to delete this account?');"
+                } %>
+
+</div>
+
+<div class="profile-extras">
+  <%= render "users/address", user: @user %>
+  <%= render "users/posts_summary", user: @user %>
+</div>

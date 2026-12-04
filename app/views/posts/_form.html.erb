@@ -1,0 +1,13 @@
+<%# locals: post, url, method, submit_label %>
+<%= render 'layouts/partials/error_messages', record: post %>
+<%= form_with(model: post, url: url, method: method, class: 'form-style') do |form| %>
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title, required: true, maxlength: 100 %>
+  </div>
+  <div>
+    <%= form.label :content %>
+    <%= form.text_area :content, required: true, maxlength: 5000, rows: 8 %>
+  </div>
+  <%= form.submit submit_label %>
+<% end %>

@@ -1,0 +1,6 @@
+<% provide(:title, 'Edit Address') %>
+<div class="page">
+  <h2 class="page-title">Edit address</h2>
+  <%= render 'addresses/form', address: @address, url: user_address_path(@user), method: :patch, submit_label: 'Update address' %>
+  <p><%= link_to 'Back to profile', user_path(@user) %></p>
+</div>

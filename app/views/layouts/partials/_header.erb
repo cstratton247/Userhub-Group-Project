@@ -1,0 +1,31 @@
+<header>
+  <nav>
+    <ol id="menu">
+      <li><%= link_to "Home", root_path %></li>
+      <li><%= link_to "Help", help_path %></li>
+      <li><%= link_to "About", about_path %></li>
+
+      <% if logged_in? %>
+
+        <li><%= link_to "Profile", user_path(current_user) %></li>
+        <li><%= link_to "My Posts", user_posts_path(current_user) %></li>
+
+        <% if current_user.admin? %>
+          <li><%= link_to "Dashboard", admin_dashboard_path %></li>
+          <li><%= link_to "Manage Users", users_path %></li>
+          <li><%= link_to "Create User", new_user_path %></li>
+          <li><%= link_to "Manage Posts", admin_posts_path %></li>
+          <li><%= link_to "Reports", admin_reports_path %></li>
+        <% end %>
+
+        <li><%= button_to "Log Out", logout_path, method: :delete %></li>
+
+      <% else %>
+
+        <li><%= link_to "Register", new_user_path %></li>
+        <li><%= link_to "Log In", login_path %></li>
+
+      <% end %>
+    </ol>
+  </nav>
+</header>

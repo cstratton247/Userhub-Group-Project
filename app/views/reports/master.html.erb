@@ -1,0 +1,44 @@
+<% provide(:title, 'Master Report') %>
+<div class="page report">
+  <%= render 'reports/report_header', title: 'Master Report',
+             csv_path: master_report_path(format: :csv, q: params[:q].presence) %>
+
+  <%= form_with url: master_report_path, method: :get, class: 'search-bar no-print' do |f| %>
+    <%= f.label :q, 'Search by ID, username, or email', class: 'visually-hidden' %>
+    <%= f.search_field :q, value: params[:q], placeholder: 'Search by ID, username, or email', maxlength: 100 %>
+    <%= f.submit 'Search', name: nil, class: 'btn' %>
+    <%= link_to 'Reset', master_report_path, class: 'btn btn-secondary' %>
+  <% end %>
+
+  <% if @users.any? %>
+    <div class="table-wrap">
+      <table class="mytable">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Number of Posts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <tr>
+              <td><%= user.id %></td>
+              <td><%= link_to user.username, user_detail_report_path(user_id: user.id) %></td>
+              <td><%= user.email %></td>
+              <td><%= short_address(user) %></td>
+              <td><%= @post_counts.fetch(user.id, 0) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="5">Summary of all registered users &middot; <%= pluralize(@users.size, 'user') %></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  <% else %>
+    <p class="empty">No users found.</p>
+  <% end %>
+</div>

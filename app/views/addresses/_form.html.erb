@@ -1,0 +1,17 @@
+<%# locals: address, url, method, submit_label %>
+<%= render 'layouts/partials/error_messages', record: address %>
+<%= form_with(model: address, url: url, method: method, class: 'form-style') do |form| %>
+  <div>
+    <%= form.label :street %>
+    <%= form.text_field :street, required: true, maxlength: 100 %>
+  </div>
+  <div>
+    <%= form.label :city %>
+    <%= form.text_field :city, required: true, maxlength: 60 %>
+  </div>
+  <div>
+    <%= form.label :state %>
+    <%= form.text_field :state, required: true, maxlength: 40 %>
+  </div>
+  <%= form.submit submit_label %>
+<% end %>

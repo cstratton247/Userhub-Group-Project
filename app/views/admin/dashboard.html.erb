@@ -1,0 +1,74 @@
+<% provide(:title, 'Administrator Dashboard') %>
+<div class="page">
+  <h2 class="page-title">Administrator Dashboard</h2>
+  <p class="muted">Welcome, <%= current_user.name %>.</p>
+
+  <p class="actions">
+    <%= link_to 'Manage Users', users_path, class: 'btn' %>
+    <%= link_to 'View All Posts', admin_posts_path, class: 'btn' %>
+    <%= link_to 'Reports', admin_reports_path, class: 'btn' %>
+    <%= link_to 'Create User', new_user_path, class: 'btn btn-secondary' %>
+  </p>
+
+  <%= form_with url: users_path, method: :get, class: 'search-bar' do |f| %>
+    <%= f.label :q, 'Search for users by ID, username, or email', class: 'visually-hidden' %>
+    <%= f.search_field :q, placeholder: 'Search for users by ID, username, or email', maxlength: 100 %>
+    <%= f.submit 'Search Users', name: nil, class: 'btn' %>
+  <% end %>
+
+  <section aria-labelledby="stats-heading">
+    <h3 id="stats-heading">Statistics</h3>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-value"><%= @total_users %></span>
+        <span class="stat-label">Total Users</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value"><%= @total_posts %></span>
+        <span class="stat-label">Total Posts</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value"><%= @total_attachments %></span>
+        <span class="stat-label">Total Attachments</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value"><%= @total_deleted_accounts %></span>
+        <span class="stat-label">Total Deleted Accounts</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="dashboard-columns">
+    <section class="panel">
+      <h3>Recently Registered Users</h3>
+      <% if @recent_users.any? %>
+        <ul>
+          <% @recent_users.each do |user| %>
+            <li>
+              <%= link_to user.username, user_path(user) %>
+              <span class="muted">(<%= user.email %>, <%= short_date(user.created_at) %>)</span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="empty">No users yet.</p>
+      <% end %>
+    </section>
+
+    <section class="panel">
+      <h3>Recently Created Posts</h3>
+      <% if @recent_posts.any? %>
+        <ul>
+          <% @recent_posts.each do |post| %>
+            <li>
+              <%= link_to post.title, user_post_path(post.user, post) %>
+              <span class="muted">by <%= post.user.username %> (<%= short_date(post.created_at) %>)</span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="empty">No posts yet.</p>
+      <% end %>
+    </section>
+  </div>
+</div>

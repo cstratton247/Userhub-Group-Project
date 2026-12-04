@@ -1,0 +1,6 @@
+<% provide(:title, 'New Post') %>
+<div class="page">
+  <h2 class="page-title">New post for <%= link_to @user.name, user_path(@user) %></h2>
+  <%= render 'posts/form', post: @post, url: user_posts_path(@user), method: :post, submit_label: 'Create post' %>
+  <p><%= link_to 'Back to posts', user_posts_path(@user) %></p>
+</div>

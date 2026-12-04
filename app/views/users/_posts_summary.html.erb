@@ -1,0 +1,17 @@
+<section class="panel">
+  <h3>Posts (<%= user.posts.count %> total)</h3>
+  <% recent = user.posts.recent %>
+  <% if recent.any? %>
+    <ul>
+      <% recent.each do |post| %>
+        <li><%= link_to post.title, user_post_path(user, post) %> <span class="muted">(<%= short_date(post.created_at) %>)</span></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty">No posts yet.</p>
+  <% end %>
+  <p class="actions">
+    <%= link_to 'View all posts', user_posts_path(user), class: 'btn btn-small' %>
+    <%= link_to 'New post', new_user_post_path(user), class: 'btn btn-small' %>
+  </p>
+</section>

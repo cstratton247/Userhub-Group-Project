@@ -1,0 +1,47 @@
+<% title = @user ? "Post Report — #{@user.username}" : 'Post Report' %>
+<% provide(:title, title) %>
+<div class="page report">
+  <%= render 'reports/report_header', title: title,
+             csv_path: post_report_path(format: :csv, user_id: @user&.id) %>
+
+  <% if @posts.any? %>
+    <div class="table-wrap">
+      <table class="mytable">
+        <thead>
+          <tr>
+            <th>Post ID</th>
+            <th>Title</th>
+            <% unless @user %><th>Author</th><% end %>
+            <th>Created Date</th>
+            <th>Updated Date</th>
+            <th>Attachments</th>
+            <th>#</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @posts.each do |post| %>
+            <tr>
+              <td><%= post.id %></td>
+              <td><%= link_to post.title, user_post_path(post.user, post) %></td>
+              <% unless @user %><td><%= post.user.username %></td><% end %>
+              <td><%= short_date(post.created_at) %></td>
+              <td><%= short_date(post.updated_at) %></td>
+              <td>
+                <% if post.attachments.any? %>
+                  <%= safe_join(post.attachments.map(&:file_name), tag.br) %>
+                <% else %>
+                  -
+                <% end %>
+              </td>
+              <td><%= post.attachments.size %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="empty">No posts found.</p>
+  <% end %>
+
+  <p class="report-total"><strong>Total Number of Attachments:</strong> <%= @total_attachments %></p>
+</div>

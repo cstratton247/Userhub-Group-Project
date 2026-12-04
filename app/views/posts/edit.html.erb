@@ -1,0 +1,6 @@
+<% provide(:title, 'Edit Post') %>
+<div class="page">
+  <h2 class="page-title">Edit post</h2>
+  <%= render 'posts/form', post: @post, url: user_post_path(@user, @post), method: :patch, submit_label: 'Update post' %>
+  <p><%= link_to 'Back to post', user_post_path(@user, @post) %></p>
+</div>

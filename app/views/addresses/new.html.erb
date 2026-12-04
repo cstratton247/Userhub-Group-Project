@@ -1,0 +1,6 @@
+<% provide(:title, 'Add Address') %>
+<div class="page">
+  <h2 class="page-title">Add address for <%= link_to @user.name, user_path(@user) %></h2>
+  <%= render 'addresses/form', address: @address, url: user_address_path(@user), method: :post, submit_label: 'Save address' %>
+  <p><%= link_to 'Back to profile', user_path(@user) %></p>
+</div>

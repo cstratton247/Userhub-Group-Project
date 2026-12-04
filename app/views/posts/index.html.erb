@@ -1,0 +1,66 @@
+<% provide(:title, 'Posts') %>
+<div class="page">
+  <h2 class="page-title">Posts by <%= link_to @user.name, user_path(@user) %></h2>
+  <p class="muted">Total posts: <strong><%= @user.posts.count %></strong></p>
+
+  <%= form_with url: user_posts_path(@user), method: :get, class: 'search-bar' do |f| %>
+    <%= f.label :q, 'Search by title', class: 'visually-hidden' %>
+    <%= f.search_field :q, value: params[:q], placeholder: 'Search by title', maxlength: 100 %>
+
+    <%= f.label :filter, 'Filter', class: 'visually-hidden' %>
+    <%= f.select :filter, options_for_select(
+          [['All posts', ''], ['With attachments', 'with_attachments'], ['Without attachments', 'without_attachments']],
+          params[:filter]) %>
+
+    <%= f.label :sort, 'Sort', class: 'visually-hidden' %>
+    <%= f.select :sort, options_for_select(
+          [['Newest first', 'created_at-desc'], ['Oldest first', 'created_at-asc'],
+           ['Title A-Z', 'title-asc'], ['Title Z-A', 'title-desc'],
+           ['Recently updated', 'updated_at-desc']],
+          params[:sort]) %>
+
+    <%= f.submit 'Apply', name: nil, class: 'btn' %>
+    <%= link_to 'Reset', user_posts_path(@user), class: 'btn btn-secondary' %>
+  <% end %>
+
+  <p><%= link_to 'New post', new_user_post_path(@user), class: 'btn' %></p>
+
+  <% if @posts.any? %>
+    <div class="table-wrap">
+      <table class="mytable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Created</th>
+            <th>Updated</th>
+            <th>Attachments</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @posts.each do |post| %>
+            <tr>
+              <td><%= post.id %></td>
+              <td><%= link_to post.title, user_post_path(@user, post) %></td>
+              <td><%= short_date(post.created_at) %></td>
+              <td><%= short_date(post.updated_at) %></td>
+              <td><%= post.attachments.size %></td>
+              <td class="row-actions">
+                <%= link_to 'Edit', edit_user_post_path(@user, post) %>
+                <%= button_to 'Delete', delete_post_path(@user, post), method: :delete,
+                      class: 'btn btn-danger btn-small', form_class: 'inline-form',
+                      form: { onsubmit: "return confirm('Delete this post and its attachments?');" } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="6"><%= pluralize(@posts.size, 'post') %> shown</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  <% else %>
+    <p class="empty">No posts found.</p>
+  <% end %>
+</div>

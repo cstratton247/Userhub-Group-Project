@@ -1,0 +1,72 @@
+<% provide(:title, 'Manage Users') %>
+<div class="page">
+  <h2 class="page-title">Manage Users</h2>
+  <p class="actions">
+    <%= link_to 'Create User', new_user_path, class: 'btn' %>
+    <%= link_to 'Master Report', master_report_path, class: 'btn btn-secondary' %>
+  </p>
+
+  <%= form_with url: users_path, method: :get, class: 'search-bar' do |f| %>
+    <%= f.label :q, 'Search by ID, username, or email', class: 'visually-hidden' %>
+    <%= f.search_field :q, value: params[:q], placeholder: 'Search by ID, username, or email', maxlength: 100 %>
+
+    <%= f.label :sort, 'Sort', class: 'visually-hidden' %>
+    <%= f.select :sort, options_for_select(
+          [['Default (ID)', ''],
+           ['Newest created', 'created_at-desc'], ['Oldest created', 'created_at-asc'],
+           ['Recently updated', 'updated_at-desc'], ['Least recently updated', 'updated_at-asc'],
+           ['Name A-Z', 'name-asc'], ['Name Z-A', 'name-desc']],
+          params[:sort]) %>
+
+    <%= f.submit 'Apply', name: nil, class: 'btn' %>
+    <%= link_to 'Reset', users_path, class: 'btn btn-secondary' %>
+  <% end %>
+
+  <% if @users.any? %>
+    <div class="table-wrap">
+      <table class="mytable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Created</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <tr>
+              <td><%= user.id %></td>
+              <td><%= link_to user.username, user_path(user) %></td>
+              <td><%= user.name %></td>
+              <td><%= user.email %></td>
+              <td><%= user.role.capitalize %></td>
+              <td><%= short_date(user.created_at) %></td>
+              <td><%= short_date(user.updated_at) %></td>
+              <td class="row-actions">
+                <%= link_to 'View', user_path(user) %>
+                <%= link_to 'Edit', edit_user_path(user) %>
+                <%= link_to 'Posts', user_posts_path(user) %>
+                <%= link_to 'Report', user_detail_report_path(user_id: user.id) %>
+                <% unless user == current_user %>
+                  <%= button_to 'Delete', user_path(user), method: :delete,
+                        class: 'btn btn-danger btn-small', form_class: 'inline-form',
+                        form: { onsubmit: "return confirm('Delete #{j user.username} and all of their posts?');" } %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="8"><%= pluralize(@users.size, 'user') %> shown</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  <% else %>
+    <p class="empty">No users found.</p>
+  <% end %>
+</div>

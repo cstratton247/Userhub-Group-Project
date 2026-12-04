@@ -1,0 +1,15 @@
+<section class="panel">
+  <h3>Address</h3>
+  <% if user.address %>
+    <p><%= user.address.street %><br><%= user.address.city %>, <%= user.address.state %></p>
+    <p class="actions">
+      <%= link_to 'Edit address', edit_user_address_path(user), class: 'btn btn-small' %>
+      <%= button_to 'Remove address', user_address_path(user), method: :delete,
+            class: 'btn btn-danger btn-small', form_class: 'inline-form',
+            form: { onsubmit: "return confirm('Remove this address?');" } %>
+    </p>
+  <% else %>
+    <p class="empty">No address on file.</p>
+    <p><%= link_to 'Add address', new_user_address_path(user), class: 'btn btn-small' %></p>
+  <% end %>
+</section>

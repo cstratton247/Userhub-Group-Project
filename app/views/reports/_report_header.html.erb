@@ -1,0 +1,13 @@
+<%# locals: title, csv_path %>
+<div class="report-header">
+  <h2 class="page-title"><%= title %></h2>
+  <dl class="report-meta">
+    <div><dt>Date:</dt> <dd><%= long_date(@report_date) %></dd></div>
+    <div><dt>Admin:</dt> <dd><%= @admin_name %></dd></div>
+  </dl>
+  <p class="actions no-print">
+    <%= link_to 'Export CSV', csv_path, class: 'btn' %>
+    <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save as PDF</button>
+    <%= link_to 'All reports', admin_reports_path, class: 'btn btn-secondary' %>
+  </p>
+</div>

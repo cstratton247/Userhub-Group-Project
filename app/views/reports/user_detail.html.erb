@@ -1,0 +1,61 @@
+<% provide(:title, 'User Detail Report') %>
+<div class="page report">
+  <%= render 'reports/report_header', title: 'User Detail Report',
+             csv_path: user_detail_report_path(format: :csv, user_id: @user.id) %>
+
+  <div class="table-wrap">
+    <table class="mytable report-details">
+      <tbody>
+        <tr>
+          <th scope="row">User ID</th><td><%= @user.id %></td>
+          <th scope="row">Username</th><td><%= @user.username %></td>
+        </tr>
+        <tr>
+          <th scope="row">Email</th><td colspan="3"><%= @user.email %></td>
+        </tr>
+        <tr>
+          <th scope="row">Address</th>
+          <td colspan="3">
+            <% if @user.address %>
+              Street: <%= @user.address.street %> &nbsp;
+              City: <%= @user.address.city %> &nbsp;
+              State: <%= @user.address.state %>
+            <% else %>
+              <span class="muted">No address on file</span>
+            <% end %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Posts</h3>
+  <% if @posts.any? %>
+    <div class="table-wrap">
+      <table class="mytable">
+        <thead>
+          <tr><th>Post ID</th><th>Title</th><th>Created Date</th><th>Updated Date</th></tr>
+        </thead>
+        <tbody>
+          <% @posts.each do |post| %>
+            <tr>
+              <td><%= post.id %></td>
+              <td><%= link_to post.title, user_post_path(@user, post) %></td>
+              <td><%= short_date(post.created_at) %></td>
+              <td><%= short_date(post.updated_at) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="empty">This user has no posts.</p>
+  <% end %>
+
+  <p class="report-total"><strong>Number of Posts:</strong> <%= @posts.size %></p>
+
+  <p class="actions no-print">
+    <%= link_to "Post Report for #{@user.username}", post_report_path(user_id: @user.id), class: 'btn btn-small' %>
+    <%= link_to 'View profile', user_path(@user), class: 'btn btn-small btn-secondary' %>
+  </p>
+</div>

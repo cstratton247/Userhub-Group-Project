@@ -1,0 +1,22 @@
+<div class="page">
+<% if current_user&.admin? %>
+  <% provide(:title, "Create User") %>
+
+  <h2 class="page-title">Create User</h2>
+
+  <%= render "form" %>
+
+  <p><%= link_to "Back to Manage Users", users_path %></p>
+<% else %>
+  <% provide(:title, "Register") %>
+
+  <h2 class="page-title">Create an Account</h2>
+
+  <%= render "form" %>
+
+  <p>
+    Already have an account?
+    <%= link_to "Log in", login_path %>
+  </p>
+<% end %>
+</div>

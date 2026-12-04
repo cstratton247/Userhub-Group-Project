@@ -1,0 +1,40 @@
+<% provide(:title, 'Reports') %>
+<div class="page">
+  <h2 class="page-title">Reports</h2>
+  <p class="muted">View a report in the browser, export it as CSV, or print it to PDF.</p>
+
+  <div class="report-grid">
+    <section class="panel">
+      <h3>Master Report</h3>
+      <p>Summary of all registered users: ID, username, email, address and number of posts.</p>
+      <p class="actions">
+        <%= link_to 'View', master_report_path, class: 'btn btn-small' %>
+        <%= link_to 'Export CSV', master_report_path(format: :csv), class: 'btn btn-small btn-secondary' %>
+      </p>
+    </section>
+
+    <section class="panel">
+      <h3>User Detail Report</h3>
+      <p>One user's profile, address and list of posts.</p>
+      <% if @users.any? %>
+        <%= form_with url: user_detail_report_path, method: :get, class: 'search-bar' do |f| %>
+          <%= f.label :user_id, 'Choose a user', class: 'visually-hidden' %>
+          <%= f.select :user_id, options_from_collection_for_select(@users, :id, :username),
+                       {}, required: true %>
+          <%= f.submit 'View', name: nil, class: 'btn btn-small' %>
+        <% end %>
+      <% else %>
+        <p class="empty">No users yet.</p>
+      <% end %>
+    </section>
+
+    <section class="panel">
+      <h3>Post Report</h3>
+      <p>Every post with its dates and attachments, plus the total number of attachments.</p>
+      <p class="actions">
+        <%= link_to 'View', post_report_path, class: 'btn btn-small' %>
+        <%= link_to 'Export CSV', post_report_path(format: :csv), class: 'btn btn-small btn-secondary' %>
+      </p>
+    </section>
+  </div>
+</div>

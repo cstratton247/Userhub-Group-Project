@@ -1,0 +1,62 @@
+<% provide(:title, @post.title) %>
+<div class="page">
+  <h2 class="page-title"><%= @post.title %></h2>
+  <p class="muted">
+    By <%= link_to @user.name, user_path(@user) %> &middot;
+    Created <%= short_date(@post.created_at) %> &middot;
+    Updated <%= short_date(@post.updated_at) %>
+  </p>
+
+  <div class="panel post-body"><%= simple_format(h(@post.content)) %></div>
+
+  <p class="actions">
+    <%= link_to 'Edit post', edit_user_post_path(@user, @post), class: 'btn' %>
+    <%= button_to 'Delete post', delete_post_path(@user, @post), method: :delete,
+          class: 'btn btn-danger', form_class: 'inline-form',
+          form: { onsubmit: "return confirm('Delete this post and its attachments?');" } %>
+    <%= link_to 'Back to posts', user_posts_path(@user), class: 'btn btn-secondary' %>
+  </p>
+
+  <h3>Attachments (<%= @post.attachments.size %> of <%= Attachment::MAX_PER_POST %>)</h3>
+
+  <% if @post.attachments.any? %>
+    <div class="table-wrap">
+      <table class="mytable">
+        <thead>
+          <tr><th>File name</th><th>Type</th><th>Size</th><th>Added</th><th>Remove</th></tr>
+        </thead>
+        <tbody>
+          <% @post.attachments.each do |attachment| %>
+            <tr>
+              <td><%= attachment.file_name %></td>
+              <td><%= attachment.file_type %></td>
+              <td><%= file_size_label(attachment.file_size) %></td>
+              <td><%= short_date(attachment.created_at) %></td>
+              <td>
+                <%= button_to 'Remove', delete_attachment_path(@user, @post, attachment), method: :delete,
+                      class: 'btn btn-danger btn-small', form_class: 'inline-form',
+                      form: { onsubmit: "return confirm('Remove this attachment?');" } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="empty">No attachments yet.</p>
+  <% end %>
+
+  <% if attachment_slots_left(@post) > 0 %>
+    <%= render 'layouts/partials/error_messages', record: @attachment %>
+    <%= form_with(scope: :attachment, url: post_attachments_path(@user, @post), method: :post,
+                  multipart: true, class: 'form-style') do |form| %>
+      <div>
+        <%= form.label :file, 'Add an attachment' %>
+        <%= form.file_field :file, required: true %>
+      </div>
+      <%= form.submit 'Add attachment' %>
+    <% end %>
+  <% else %>
+    <p class="empty">This post has reached the limit of <%= Attachment::MAX_PER_POST %> attachments. Remove one to add another.</p>
+  <% end %>
+</div>
